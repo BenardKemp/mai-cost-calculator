@@ -1,0 +1,840 @@
+/**
+ * Microsoft MAI Cost Calculator
+ * Version: 1.0.0
+ * AI Monitor Brand
+ */
+
+/* ========================================
+   01. Design Variables
+   ======================================== */
+
+.ambc-calculator {
+
+    --ambc-background: #0b1220;
+    --ambc-panel: #111c2e;
+    --ambc-card: #162235;
+    --ambc-border: #334155;
+
+    --ambc-white: #f8fafc;
+    --ambc-text: #e2e8f0;
+    --ambc-muted: #a3b2c7;
+
+    --ambc-blue: #2563eb;
+    --ambc-cyan: #38bdf8;
+    --ambc-green: #34d399;
+    --ambc-teal: #0d9488;
+    --ambc-purple: #9333ea;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 30px auto;
+    padding: 28px;
+
+    background: var(--ambc-background);
+    color: var(--ambc-text);
+
+    border: 1px solid var(--ambc-border);
+    border-radius: 16px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+
+    container-type: inline-size;
+
+}
+
+.ambc-calculator *,
+.ambc-calculator *::before,
+.ambc-calculator *::after {
+
+    box-sizing: border-box;
+
+}
+
+.ambc-calculator [hidden] {
+
+    display: none !important;
+
+}
+
+/* ========================================
+   02. Header
+   ======================================== */
+
+.ambc-calculator .ambc-header {
+
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--ambc-border);
+
+}
+
+.ambc-calculator .ambc-eyebrow {
+
+    color: var(--ambc-cyan);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.6px;
+
+    margin-bottom: 10px;
+
+}
+
+.ambc-calculator .ambc-title {
+
+    color: var(--ambc-white);
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    margin: 0 0 12px;
+
+}
+
+.ambc-calculator .ambc-intro {
+
+    color: var(--ambc-muted);
+
+    font-size: 15px;
+
+    margin: 0;
+
+}
+
+/* ========================================
+   03. Calculator Layout
+   ======================================== */
+
+.ambc-calculator .ambc-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+
+    gap: 24px;
+
+    align-items: start;
+
+}
+
+.ambc-calculator .ambc-controls,
+.ambc-calculator .ambc-results-panel {
+
+    min-width: 0;
+
+}
+
+.ambc-calculator .ambc-controls {
+
+    padding: 20px;
+
+    background: var(--ambc-panel);
+
+    border: 1px solid var(--ambc-border);
+    border-radius: 12px;
+
+}
+
+.ambc-calculator .ambc-section-title {
+
+    color: var(--ambc-white);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    margin-bottom: 22px;
+
+}
+
+/* ========================================
+   04. Form Fields
+   ======================================== */
+
+.ambc-calculator .ambc-field {
+
+    margin-bottom: 20px;
+
+}
+
+.ambc-calculator .ambc-field label {
+
+    display: block;
+
+    color: var(--ambc-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 7px;
+
+}
+
+.ambc-calculator .ambc-field input,
+.ambc-calculator .ambc-field select {
+
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    margin: 0;
+    padding: 11px 12px;
+
+    background: #1e293b;
+    color: var(--ambc-white);
+
+    border: 1px solid #475569;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+
+    box-shadow: none;
+
+}
+
+.ambc-calculator .ambc-field select {
+
+    color-scheme: dark;
+
+}
+
+.ambc-calculator .ambc-field input:focus,
+.ambc-calculator .ambc-field select:focus {
+
+    border-color: var(--ambc-cyan);
+
+    outline: 2px solid var(--ambc-cyan);
+    outline-offset: 2px;
+
+}
+
+.ambc-calculator .ambc-field input:invalid {
+
+    border-color: #f87171;
+
+}
+
+.ambc-calculator .ambc-field small {
+
+    display: block;
+
+    color: var(--ambc-muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    margin-top: 6px;
+
+}
+
+/* ========================================
+   05. Model Pricing Cards
+   ======================================== */
+
+.ambc-calculator .ambc-rate-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    gap: 8px;
+
+    margin: 18px 0 24px;
+
+}
+
+.ambc-calculator .ambc-rate {
+
+    min-width: 0;
+
+    padding: 12px 8px;
+
+    text-align: center;
+
+    background: #1a2a41;
+
+    border: 1px solid var(--ambc-border);
+    border-radius: 8px;
+
+}
+
+.ambc-calculator .ambc-rate span {
+
+    display: block;
+
+    color: var(--ambc-muted);
+
+    font-size: 11px;
+
+}
+
+.ambc-calculator .ambc-rate strong {
+
+    display: block;
+
+    color: var(--ambc-cyan);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-top: 4px;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* ========================================
+   06. Results
+   ======================================== */
+
+.ambc-calculator .ambc-result-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+
+    gap: 12px;
+
+    margin-bottom: 24px;
+
+}
+
+.ambc-calculator .ambc-result {
+
+    min-width: 0;
+
+    padding: 18px;
+
+    background: var(--ambc-card);
+
+    border: 1px solid var(--ambc-border);
+    border-radius: 10px;
+
+}
+
+.ambc-calculator .ambc-result span {
+
+    display: block;
+
+    color: var(--ambc-muted);
+
+    font-size: 12px;
+
+}
+
+.ambc-calculator .ambc-result strong {
+
+    display: block;
+
+    color: var(--ambc-cyan);
+
+    font-size: 25px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    margin: 8px 0 5px;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+.ambc-calculator .ambc-result small {
+
+    display: block;
+
+    color: var(--ambc-muted);
+
+    font-size: 11px;
+
+}
+
+.ambc-calculator .ambc-result-primary {
+
+    border-color: #166c61;
+
+    background: #102b2d;
+
+}
+
+.ambc-calculator .ambc-result-primary strong {
+
+    color: var(--ambc-green);
+
+}
+
+/* ========================================
+   07. Cost Distribution
+   ======================================== */
+
+.ambc-calculator .ambc-breakdown,
+.ambc-calculator .ambc-usage {
+
+    background: var(--ambc-panel);
+
+    border: 1px solid var(--ambc-border);
+    border-radius: 10px;
+
+    padding: 17px;
+
+    margin-bottom: 18px;
+
+}
+
+.ambc-calculator .ambc-breakdown h3,
+.ambc-calculator .ambc-usage h3 {
+
+    color: var(--ambc-white);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin: 0 0 15px;
+
+}
+
+.ambc-calculator .ambc-cost-bar {
+
+    display: flex;
+
+    width: 100%;
+    height: 22px;
+
+    border-radius: 6px;
+
+    background: #263449;
+
+    overflow: hidden;
+
+    margin: 14px 0 18px;
+
+}
+
+.ambc-calculator .ambc-cost-bar > div {
+
+    width: 0;
+
+    flex-shrink: 0;
+
+    transition: width 0.2s ease;
+
+}
+
+.ambc-calculator .ambc-bar-input {
+
+    background: var(--ambc-blue);
+
+}
+
+.ambc-calculator .ambc-bar-cache {
+
+    background: var(--ambc-teal);
+
+}
+
+.ambc-calculator .ambc-bar-output {
+
+    background: var(--ambc-purple);
+
+}
+
+.ambc-calculator .ambc-breakdown-row {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 7px 0;
+
+    font-size: 13px;
+
+}
+
+.ambc-calculator .ambc-breakdown-row span {
+
+    min-width: 0;
+
+}
+
+.ambc-calculator .ambc-breakdown-row strong {
+
+    color: var(--ambc-white);
+
+    font-size: 13px;
+
+    font-variant-numeric: tabular-nums;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+
+}
+
+.ambc-calculator .ambc-dot {
+
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    margin-right: 6px;
+
+}
+
+.ambc-calculator .ambc-dot-input {
+
+    background: var(--ambc-blue);
+
+}
+
+.ambc-calculator .ambc-dot-cache {
+
+    background: var(--ambc-teal);
+
+}
+
+.ambc-calculator .ambc-dot-output {
+
+    background: var(--ambc-purple);
+
+}
+
+/* ========================================
+   08. Buttons
+   ======================================== */
+
+.ambc-calculator .ambc-actions {
+
+    margin-top: 20px;
+
+}
+
+.ambc-calculator .ambc-button {
+
+    display: inline-block;
+
+    max-width: 100%;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.ambc-calculator .ambc-button-primary {
+
+    background: var(--ambc-blue);
+    color: #ffffff;
+
+}
+
+.ambc-calculator .ambc-button-primary:hover {
+
+    background: #1d4ed8;
+    color: #ffffff;
+
+}
+
+.ambc-calculator .ambc-button-secondary {
+
+    width: 100%;
+
+    background: #1e293b;
+    color: var(--ambc-text);
+
+    border-color: #475569;
+
+}
+
+.ambc-calculator .ambc-button-secondary:hover {
+
+    background: #334155;
+
+    border-color: var(--ambc-cyan);
+
+}
+
+.ambc-calculator .ambc-button:focus-visible,
+.ambc-calculator a:focus-visible {
+
+    outline: 2px solid var(--ambc-cyan);
+    outline-offset: 3px;
+
+}
+
+/* ========================================
+   09. Pricing Notes and Footer
+   ======================================== */
+
+.ambc-calculator .ambc-model-note {
+
+    color: var(--ambc-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    padding: 12px;
+
+    border-left: 3px solid var(--ambc-cyan);
+
+    background: rgba(56, 189, 248, 0.06);
+
+}
+
+.ambc-calculator .ambc-footer {
+
+    color: var(--ambc-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    border-top: 1px solid var(--ambc-border);
+
+    margin-top: 25px;
+
+    padding-top: 16px;
+
+}
+
+.ambc-calculator .ambc-footer p {
+
+    margin: 6px 0;
+
+}
+
+.ambc-calculator .ambc-footer a {
+
+    color: var(--ambc-cyan);
+
+    text-decoration: underline;
+
+}
+
+/* ========================================
+   10. Customer Acquisition Section
+   ======================================== */
+
+.ambc-calculator .ambc-cta {
+
+    padding: 25px;
+
+    margin-top: 24px;
+
+    border: 1px solid #294c80;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #13243e,
+        #18213d
+    );
+
+    text-align: center;
+
+}
+
+.ambc-calculator .ambc-cta h3 {
+
+    color: var(--ambc-white);
+
+    font-size: 21px;
+    font-weight: 700;
+
+    margin: 0 0 12px;
+
+}
+
+.ambc-calculator .ambc-cta p {
+
+    color: var(--ambc-text);
+
+    max-width: 650px;
+
+    margin: 0 auto 18px;
+
+    font-size: 14px;
+
+}
+
+/* ========================================
+   11. Validation Errors
+   ======================================== */
+
+.ambc-calculator .ambc-error {
+
+    background: rgba(239, 68, 68, 0.1);
+
+    color: #fca5a5;
+
+    border: 1px solid #b91c1c;
+    border-radius: 6px;
+
+    padding: 12px;
+
+    font-size: 13px;
+
+}
+
+/* ========================================
+   12. Responsive Design
+   ======================================== */
+
+@container (max-width: 760px) {
+
+    .ambc-calculator .ambc-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+}
+
+@container (max-width: 420px) {
+
+    .ambc-calculator .ambc-result-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .ambc-calculator .ambc-rate-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .ambc-calculator .ambc-rate {
+
+        display: flex;
+
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 10px;
+
+    }
+
+    .ambc-calculator .ambc-rate strong {
+
+        margin: 0;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .ambc-calculator {
+
+        padding: 18px;
+
+    }
+
+    .ambc-calculator .ambc-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .ambc-calculator .ambc-title {
+
+        font-size: 23px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .ambc-calculator {
+
+        padding: 12px;
+
+        margin: 15px auto;
+
+    }
+
+    .ambc-calculator .ambc-controls {
+
+        padding: 14px;
+
+    }
+
+    .ambc-calculator .ambc-result-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .ambc-calculator .ambc-result strong {
+
+        font-size: 22px;
+
+    }
+
+    .ambc-calculator .ambc-cta {
+
+        padding: 16px;
+
+    }
+
+    .ambc-calculator .ambc-cta h3 {
+
+        font-size: 18px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ambc-calculator *,
+    .ambc-calculator *::before,
+    .ambc-calculator *::after {
+
+        transition: none !important;
+
+    }
+
+}
