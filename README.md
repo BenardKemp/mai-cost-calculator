@@ -20,6 +20,22 @@ and enterprise automation solutions.
 
 Developed and maintained by **AI Monitor Brand**.
 
+
+## Download Latest Release
+
+Download the Microsoft MAI Cost Calculator WordPress
+plugin directly from GitHub.
+
+[Download Microsoft MAI Cost Calculator](https://github.com/BenardKemp/mai-cost-calculator/releases/latest)
+
+Install the plugin through your WordPress administration
+dashboard and activate it.
+
+Add the following shortcode to any page or article:
+
+`[mai_cost_calculator]`
+
+
 ## Live Demonstration
 
 Try the Microsoft MAI Cost Calculator directly on our website:
