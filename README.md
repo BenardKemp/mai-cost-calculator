@@ -1,3 +1,8 @@
+![GitHub Release](https://img.shields.io/github/v/release/BenardKemp/mai-cost-calculator)
+![GitHub Downloads](https://img.shields.io/github/downloads/BenardKemp/mai-cost-calculator/total)
+![GitHub Stars](https://img.shields.io/github/stars/BenardKemp/mai-cost-calculator)
+![GitHub Issues](https://img.shields.io/github/issues/BenardKemp/mai-cost-calculator)
+
 
 # Microsoft MAI Cost Calculator
 
